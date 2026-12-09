@@ -547,6 +547,22 @@ A `DEFAULT now()` value for `updated_at` does not automatically update that colu
 
 **Status:** Approved
 
+## 3.6 Synchronous SQLAlchemy with Psycopg 3
+
+**Date:** Not separately recorded; documented 2026-12-09
+
+**Context:** The backend needs a consistent PostgreSQL connectivity layer that supports connection pooling and can later integrate with centralized transaction management.
+
+**Decision:** Use SQLAlchemy 2.x with its synchronous API and Psycopg 3 as the PostgreSQL driver.
+
+**Reasoning:** SQLAlchemy provides the engine and connection-pooling layer, while Psycopg 3 provides PostgreSQL connectivity. The synchronous API establishes the initial database access approach without introducing an asynchronous database access layer.
+
+**Trade-offs:** Database operations are synchronous and occupy the executing worker thread while waiting for database I/O. An asynchronous database access strategy is not part of the current implementation.
+
+**Future considerations:** Centralize transaction and session lifecycle management. Ensure transaction-local RLS identity and protected queries use the same connection and transaction.
+
+**Status:** Approved
+
 ---
 
 # 4. Document Processing and Versioning

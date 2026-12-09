@@ -78,6 +78,22 @@ Acceptance criteria
 - Runtime DB role is not a superuser.
 - Transaction boundaries are centrally managed.
 - Database configuration is not hardcoded.
+
+Implementation progress
+
+- [x] Install and configure PostgreSQL 17 locally.
+- [x] Create the development database.
+- [x] Create separate migration and runtime roles.
+- [x] Configure the dedicated `app` schema and runtime schema permissions.
+- [x] Configure SQLAlchemy 2.x with synchronous Psycopg 3.
+- [x] Load the database URL through environment configuration.
+- [x] Configure the SQLAlchemy engine and application schema search path.
+- [x] Verify database connectivity using the runtime role.
+- [ ] Introduce centralized transaction/session management.
+- [ ] Introduce Alembic migration tooling.
+- [ ] Create and verify the initial migration structure.
+- [ ] Add pgvector support.
+
 Milestone 1.2: Identity and ownership schema
 Create foundational tables before business data:
 - users

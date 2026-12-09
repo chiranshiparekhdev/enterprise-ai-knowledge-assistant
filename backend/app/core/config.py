@@ -1,5 +1,6 @@
 from typing import Literal
 
+from pydantic import SecretStr
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 
@@ -12,6 +13,7 @@ class Settings(BaseSettings):
 
     app_name: str = "Enterprise AI Knowledge Assistant"
     environment: Literal["development", "testing", "production"] = "development"
+    database_url: SecretStr
 
 
 settings = Settings()
